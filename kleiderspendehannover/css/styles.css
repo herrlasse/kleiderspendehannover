@@ -1,0 +1,614 @@
+/* ========================================
+   KLEIDERSPENDEN-PORTAL - CSS
+   ======================================== */
+
+/* CSS-Variablen */
+:root {
+    /* Farben */
+    --primary-light: #E8E4F3;
+    --primary: #B4A7D6;
+    --accent: #8B7AB8;
+    --background: #FAFAFA;
+    --white: #FFFFFF;
+    --text-dark: #2D2D2D;
+    --text-light: #6B6B6B;
+    
+    /* Border-Radius */
+    --radius-large: 32px;
+    --radius-medium: 24px;
+    --radius-small: 16px;
+    
+    /* Abstände */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 3rem;
+    --spacing-xl: 5rem;
+    
+    /* Schatten */
+    --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.08);
+    --shadow-medium: 0 12px 48px rgba(0, 0, 0, 0.12);
+    
+    /* Glass-Effekt */
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.18);
+}
+
+/* ========================================
+   GLOBALE STYLES
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 
+                 Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--background);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Sanftes Scrollen */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.floating-header {
+    position: fixed;
+    top: var(--spacing-sm);
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 2rem);
+    max-width: 1140px;
+    z-index: 1000;
+    
+    /* Glass-Effekt */
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-soft);
+    
+    /* Animation */
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+/* Header verschwindet beim Scrollen */
+.floating-header.hidden {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+    pointer-events: none;
+}
+
+.logo {
+    height: 50px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.nav-link {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 500;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-small);
+    transition: all 0.3s ease;
+    margin-left: var(--spacing-xs);
+}
+
+.nav-link:hover {
+    color: var(--accent);
+    background-color: var(--primary-light);
+}
+
+/* ========================================
+   HERO
+   ======================================== */
+
+.hero {
+    padding-top: calc(80px + var(--spacing-xl));
+    padding-bottom: var(--spacing-lg);
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-sm);
+}
+
+.hero .lead {
+    font-size: 1.25rem;
+    color: var(--text-light);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Mobile Hero */
+@media (max-width: 768px) {
+    .hero {
+        padding-top: calc(60px + var(--spacing-md));
+    }
+    
+    .hero h1 {
+        font-size: 32px;
+    }
+    
+    .hero .lead {
+        font-size: 1rem;
+    }
+}
+
+/* ========================================
+   CARDS
+   ======================================== */
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-soft);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+}
+
+/* ========================================
+   FORMULAR
+   ======================================== */
+
+.donation-form {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.form-section {
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 2px solid var(--primary-light);
+}
+
+.form-section:last-child {
+    border-bottom: none;
+}
+
+.section-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Cards (Abholung oder Übergabe) */
+.option-card {
+    position: relative;
+    background: var(--white);
+    border: 2px solid var(--primary-light);
+    border-radius: var(--radius-medium);
+    padding: var(--spacing-md);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.option-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-medium);
+}
+
+.option-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.option-card input[type="radio"]:checked + .option-label {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: var(--white);
+}
+
+.option-card input[type="radio"]:checked ~ .option-label .option-icon {
+    filter: brightness(0) invert(1);
+}
+
+.option-label {
+    display: block;
+    text-align: center;
+    cursor: pointer;
+    padding: var(--spacing-md);
+    border-radius: var(--radius-small);
+    transition: all 0.3s ease;
+}
+
+.option-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.option-label h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+}
+
+.option-label p {
+    margin: 0;
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+/* Formularfelder */
+.form-label {
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-xs);
+}
+
+.form-control, 
+.form-select {
+    border-radius: var(--radius-small);
+    border: 2px solid var(--primary-light);
+    padding: 12px 16px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, 
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(180, 167, 214, 0.25);
+}
+
+/* PLZ Feedback */
+#plz-feedback {
+    font-size: 0.875rem;
+    margin-top: var(--spacing-xs);
+    font-weight: 500;
+}
+
+#plz-feedback.valid {
+    color: #28a745;
+}
+
+#plz-feedback.invalid {
+    color: #dc3545;
+}
+
+.form-control.is-valid {
+    border-color: #28a745;
+}
+
+.form-control.is-invalid {
+    border-color: #dc3545;
+}
+
+/* Kleidung */
+.clothing-item {
+    background: var(--white);
+    border: 2px solid var(--primary-light);
+    border-radius: var(--radius-small);
+    padding: var(--spacing-sm);
+    transition: all 0.3s ease;
+}
+
+.clothing-item:hover {
+    border-color: var(--primary);
+}
+
+.form-check {
+    margin-bottom: 0;
+}
+
+.form-check-input {
+    width: 20px;
+    height: 20px;
+    margin-top: 0.15em;
+    cursor: pointer;
+}
+
+.form-check-input:checked {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.form-check-label {
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-left: var(--spacing-xs);
+}
+
+.clothing-amount {
+    margin-top: var(--spacing-xs);
+}
+
+.clothing-amount:disabled {
+    background-color: #f8f9fa;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.btn {
+    border-radius: var(--radius-medium);
+    padding: 12px 32px;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.gradient-button {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: var(--white);
+    box-shadow: var(--shadow-soft);
+}
+
+.gradient-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+.gradient-button:active {
+    transform: translateY(0);
+}
+
+/* ========================================
+   BESTÄTIGUNG
+   ======================================== */
+
+.success-icon {
+    font-size: 5rem;
+    animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.confirmation-card {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.detail-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.detail-label {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-light);
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+}
+
+.detail-value {
+    font-size: 1.125rem;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+.clothing-summary-item {
+    padding: var(--spacing-xs) 0;
+    border-bottom: 1px solid var(--primary-light);
+}
+
+.clothing-summary-item:last-child {
+    border-bottom: none;
+}
+
+/* Nächste Schritte */
+.next-steps {
+    background: var(--primary-light);
+    border-radius: var(--radius-medium);
+    padding: var(--spacing-md);
+}
+
+.step-card {
+    background: var(--white);
+    border-radius: var(--radius-small);
+    padding: var(--spacing-md);
+    position: relative;
+    padding-left: calc(var(--spacing-md) + 60px);
+    min-height: 140px;
+}
+
+.step-number {
+    position: absolute;
+    left: var(--spacing-md);
+    top: var(--spacing-md);
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.step-card h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+}
+
+.step-card p {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin: 0;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.footer {
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-md);
+}
+
+.footer-link {
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+    color: var(--accent);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+/* Tablet */
+@media (max-width: 992px) {
+    .hero h1 {
+        font-size: 40px;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .glass-card {
+        padding: var(--spacing-md);
+    }
+}
+
+/* Smartphone */
+@media (max-width: 768px) {
+    :root {
+        --spacing-md: 1.5rem;
+        --spacing-lg: 2rem;
+        --spacing-xl: 3rem;
+    }
+    
+    .floating-header {
+        width: calc(100% - 1rem);
+        top: var(--spacing-xs);
+        padding: var(--spacing-sm);
+    }
+    
+    .logo {
+        height: 40px;
+    }
+    
+    .nav-link {
+        font-size: 0.875rem;
+        padding: var(--spacing-xs);
+    }
+    
+    .option-label h3 {
+        font-size: 1.25rem;
+    }
+    
+    .option-icon {
+        font-size: 2.5rem;
+    }
+    
+    .btn-lg {
+        width: 100%;
+    }
+    
+    .step-card {
+        padding-left: var(--spacing-md);
+        padding-top: calc(var(--spacing-md) + 60px);
+    }
+    
+    .step-number {
+        left: 50%;
+        transform: translateX(-50%);
+        top: var(--spacing-sm);
+    }
+}
+
+/* ========================================
+   ANIMATIONEN
+   ======================================== */
+
+/* Fade-in für Formular */
+.form-section {
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hover-Effekte für Touch-Geräte deaktivieren */
+@media (hover: none) {
+    .option-card:hover,
+    .logo:hover,
+    .gradient-button:hover {
+        transform: none;
+    }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
+/* Fokus für Tastatur-Navigation */
+*:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Screenreader-only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}

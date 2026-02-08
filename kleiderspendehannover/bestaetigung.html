@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spende erfolgreich registriert | Kleiderspende Hannover</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header id="main-header" class="floating-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-6 col-md-4">
+                    <img src="images/kleiderspende-hannover-logo.svg" alt="Kleiderspende Hannover Logo" class="logo">
+                </div>
+                <nav class="col-6 col-md-8 text-end">
+                    <a href="index.html" class="nav-link d-inline-block">Zurück zur Startseite</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container text-center">
+            <div class="success-icon mb-4">✅</div>
+            <h1 class="display-4 fw-bold mb-3">Spende erfolgreich registriert!</h1>
+            <p class="lead text-muted mb-5">
+                Vielen Dank für deine Unterstützung. Deine Kleiderspende wird Menschen in Not helfen.
+            </p>
+        </div>
+    </section>
+
+    <!-- Zusammenfassung -->
+    <main class="container my-5">
+        <div class="confirmation-card glass-card">
+            <h2 class="section-title text-center mb-4">Zusammenfassung deiner Spende</h2>
+            
+            <div class="row g-4">
+                <!-- Details Metadaten -->
+                <div class="col-md-6">
+                    <div class="detail-group">
+                        <h3 class="detail-label">Registrierungsart</h3>
+                        <p class="detail-value" id="donation-type-display">Wird geladen...</p>
+                    </div>
+                    
+                    <div class="detail-group" id="address-display-container" style="display: none;">
+                        <h3 class="detail-label">Deine Adresse</h3>
+                        <p class="detail-value" id="address-display">Wird geladen...</p>
+                    </div>
+                    
+                    <div class="detail-group">
+                        <h3 class="detail-label">Datum & Uhrzeit</h3>
+                        <p class="detail-value" id="datetime-display">Wird geladen...</p>
+                    </div>
+                </div>
+                
+                <!-- Details Spende -->
+                <div class="col-md-6">
+                    <div class="detail-group">
+                        <h3 class="detail-label">Gespendete Kleidung</h3>
+                        <div id="clothing-display" class="detail-value">Wird geladen...</div>
+                    </div>
+                    
+                    <div class="detail-group">
+                        <h3 class="detail-label">Ziel-Krisengebiet</h3>
+                        <p class="detail-value" id="region-display">Wird geladen...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Nächste Schritte -->
+            <div class="next-steps mt-5">
+                <h3 class="section-title">Was passiert jetzt?</h3>
+                <div class="row g-4 mt-3">
+                    <div class="col-md-6">
+                        <div class="step-card" id="abholung-steps" style="display: none;">
+                            <div class="step-number">1</div>
+                            <h4>Abholung vorbereiten</h4>
+                            <p>Packe deine Kleidung in Kartons oder Tüten. Unser Sammelfahrzeug meldet sich innerhalb der nächsten 3-5 Werktage bei dir.</p>
+                        </div>
+                        
+                        <div class="step-card" id="uebergabe-steps" style="display: none;">
+                            <div class="step-number">1</div>
+                            <h4>Kleidung mitbringen</h4>
+                            <p>Bringe deine Spende zu unserer Geschäftsstelle:<br>
+                            <strong>Musterstraße 123, 30159 Hannover</strong><br>
+                            Mo-Fr: 10:00-18:00 Uhr</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <h4>Sortierung & Versand</h4>
+                            <p>Wir sortieren und verpacken deine Spende sorgfältig. Anschließend wird sie direkt in die ausgewählte Krisenregion versendet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CTA -->
+            <div class="text-center mt-5 pt-4 border-top">
+                <p class="lead mb-4">Möchtest du weitere Kleidung spenden?</p>
+                <a href="index.html" class="btn btn-primary btn-lg px-5 gradient-button">
+                    Weitere Spende registrieren
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <p class="mb-0 text-muted">
+                        © 2026 Kleiderspende Hannover | Gemeinnütziger Verein
+                    </p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="footer-link">Datenschutz</a>
+                    <span class="text-muted mx-2">|</span>
+                    <a href="#" class="footer-link">Impressum</a>
+                    <span class="text-muted mx-2">|</span>
+                    <a href="#" class="footer-link">Kontakt</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Script -->
+    <script>
+        // URL-Parameter auslesen und anzeigen
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            
+            // Abholung oder Übergabe
+            const donationType = params.get('type');
+            const typeDisplay = document.getElementById('donation-type-display');
+            const addressContainer = document.getElementById('address-display-container');
+            const abholungSteps = document.getElementById('abholung-steps');
+            const uebergabeSteps = document.getElementById('uebergabe-steps');
+            
+            if (donationType === 'abholung') {
+                typeDisplay.innerHTML = '🚚 <strong>Abholung</strong>';
+                addressContainer.style.display = 'block';
+                abholungSteps.style.display = 'block';
+                
+                // Adresse anzeigen
+                const name = params.get('name');
+                const street = params.get('street');
+                const plz = params.get('plz');
+                const city = params.get('city');
+                const email = params.get('email');
+                document.getElementById('address-display').innerHTML = 
+                    `<strong>${name}</strong><br>${street}<br>${plz} ${city}<br>E-Mail: ${email}`;
+            } else {
+                typeDisplay.innerHTML = '🏢 <strong>Persönliche Übergabe</strong>';
+                uebergabeSteps.style.display = 'block';
+            }
+            
+            // Datum & Uhrzeit (aktuell)
+            const now = new Date();
+            const dateOptions = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            document.getElementById('datetime-display').textContent = 
+                now.toLocaleDateString('de-DE', dateOptions) + ' Uhr';
+            
+            // Kleidung anzeigen
+            const clothing = params.get('clothing');
+            const clothingDisplay = document.getElementById('clothing-display');
+            if (clothing) {
+                const clothingList = clothing.split(';').map(item => {
+                    const [type, amount] = item.split(':');
+                    return `<div class="clothing-summary-item">• ${amount}× ${type}</div>`;
+                }).join('');
+                clothingDisplay.innerHTML = clothingList;
+            }
+            
+            // Krisengebiet anzeigen
+            const region = params.get('region');
+            const regionMap = {
+                'afghanistan': 'Afghanistan',
+    			'bangladesch': 'Bangladesch',
+    			'burkinafaso': 'Burkina Faso',
+    			'kolumbien': 'Kolumbien',
+    			'haiti': 'Haiti',
+    			'lateinamerika': 'Lateinamerika',
+    			'myanmar': 'Myanmar',
+    			'somalia': 'Somalia',
+    			'suedsudan': 'Südsudan',
+				'syrien': 'Syrien'
+            };
+            document.getElementById('region-display').innerHTML = 
+                `<strong>${regionMap[region] || region}</strong>`;
+        });
+    </script>
+
+</body>
+</html>
